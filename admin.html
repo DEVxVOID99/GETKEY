@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#04070a">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Control | DEVxVOID</title>
+<style>
+  :root{
+    --bg:#04070a;
+    --panel:#0a1410;
+    --panel2:#0d1c15;
+    --line:rgba(0,255,127,.18);
+    --accent:#00ff7f;
+    --accent-dim:#1c9c63;
+    --muted:#5c8f74;
+    --text:#eaf7f0;
+    --danger:#ff4d5e;
+    --amber:#ffb347;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(0,255,127,.10), transparent 60%),
+      radial-gradient(700px 400px at 50% 110%, rgba(0,255,127,.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .hidden{display:none !important}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* ---------- brand ---------- */
+  .brand{text-align:center;margin-bottom:22px}
+  .logo{
+    width:82px;height:82px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--line);
+    background:radial-gradient(circle at 50% 30%, rgba(0,255,127,.16), rgba(0,0,0,.2));
+    box-shadow:0 0 40px rgba(0,255,127,.12);
+  }
+  .logo svg{width:38px;height:38px}
+  h1{font-size:27px;letter-spacing:.5px;font-weight:800}
+  h1 span{color:var(--accent)}
+  .subtitle{color:var(--muted);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-top:6px}
+
+  /* ---------- login ---------- */
+  .login-wrap{max-width:420px;margin:0 auto;padding:44px 18px 30px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;animation:fade .4s ease both}
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:26px 22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  .card h2{font-size:19px;margin-bottom:8px;color:var(--accent);font-weight:700;text-align:center}
+  .card-p{color:#8fb3a2;font-size:13px;line-height:1.6;text-align:center}
+
+  .field{text-align:left;margin:14px 0 0}
+  .field label{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-bottom:7px}
+  .field input,.field select{
+    width:100%;background:#020604;border:1px solid rgba(0,255,127,.18);
+    border-radius:14px;padding:14px;color:var(--text);font-size:15px;outline:none;
+    font-family:inherit;transition:border-color .2s,box-shadow .2s;
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,255,127,.08)}
+  .pass-wrap{position:relative}
+  .pass-wrap input{padding-right:48px}
+  .pass-wrap .eye{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    background:transparent;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:9px;
+  }
+  .remember{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:14px 0 0;text-align:left;cursor:pointer}
+  .remember input{accent-color:var(--accent);width:15px;height:15px}
+  .login-err{color:#ff8c95;font-size:12px;min-height:16px;margin:10px 0 6px;text-align:center}
+  .shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+
+  .btn{
+    width:100%;padding:15px;border:none;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg,#19e886,#00c469);
+    color:#02150c;font-weight:800;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;
+    box-shadow:0 10px 30px rgba(0,255,127,.22);
+    transition:transform .15s,opacity .2s;font-family:inherit;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .btn.small{width:auto;padding:11px 16px;border-radius:12px;font-size:12px;box-shadow:none}
+  .btn.danger,.danger-btn{background:linear-gradient(180deg,#ff5b6c,#d2213a);color:#fff;box-shadow:0 8px 24px rgba(255,77,94,.18)}
+
+  .ghost{
+    background:rgba(0,255,127,.05);border:1px solid rgba(0,255,127,.18);
+    color:#a9d8c1;padding:10px 14px;border-radius:12px;font-size:11.5px;
+    letter-spacing:.8px;cursor:pointer;font-family:inherit;font-weight:600;
+  }
+  .ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .ghost.danger{color:#ff8c95;border-color:rgba(255,77,94,.3)}
+  .ghost.danger:hover{border-color:var(--danger);color:var(--danger)}
+
+  .footer{margin-top:22px;color:#2f5544;font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;text-align:center}
+
+  /* ---------- dashboard ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 70px;animation:fade .35s ease both}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .tb-brand{display:flex;align-items:center;gap:12px;text-align:left}
+  .logo.sm{width:46px;height:46px;margin:0;box-shadow:none}
+  .logo.sm svg{width:24px;height:24px}
+  .tb-brand h1{font-size:19px;margin:0}
+  .tb-brand .subtitle{font-size:9px;letter-spacing:2px;margin-top:2px}
+  .tb-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+  .stat{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;
+  }
+  .stat-label{font-size:9.5px;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:6px}
+  .stat b{font-size:25px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+  .stat.green b{color:var(--accent)}
+  .stat.amber b{color:var(--amber)}
+  .stat.red b{color:#ff7b88}
+  .stat.blue b{color:#7bd1ff}
+
+  .panel{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;padding:18px 16px;margin-bottom:16px;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .panel-head h2{font-size:15px;color:var(--accent);letter-spacing:.5px;font-weight:700}
+  .panel-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #searchInput{
+    background:#020604;border:1px solid rgba(0,255,127,.16);border-radius:12px;
+    padding:11px 13px;color:var(--text);font-size:13px;width:230px;max-width:100%;
+    outline:none;font-family:inherit;
+  }
+  #searchInput:focus{border-color:var(--accent)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{
+    background:rgba(0,255,127,.04);border:1px solid rgba(0,255,127,.14);color:#8fb3a2;
+    padding:8px 14px;border-radius:99px;font-size:11px;letter-spacing:.8px;
+    cursor:pointer;font-family:inherit;font-weight:600;
+  }
+  .chip.active{background:rgba(0,255,127,.14);border-color:var(--accent);color:var(--accent)}
+
+  .keys-list{display:flex;flex-direction:column;gap:10px}
+  .key-row{
+    background:#020604;border:1px solid rgba(0,255,127,.14);border-left:3px solid var(--accent);
+    border-radius:16px;padding:14px;transition:.2s;
+  }
+  .key-row.expired{border-left-color:var(--amber)}
+  .key-row.revoked{border-left-color:var(--danger);opacity:.85}
+  .kr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .key-text{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--accent);
+    font-size:14px;letter-spacing:.6px;word-break:break-all;flex:1 1 auto;min-width:170px;
+  }
+  .key-row.revoked .key-text{color:#ff9aa4;text-decoration:line-through}
+  .key-row.expired .key-text{color:#e0c48f}
+  .kr-badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{
+    font-size:9.5px;letter-spacing:1.1px;padding:5px 9px;border-radius:99px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;border:1px solid;font-weight:700;
+  }
+  .badge.active{color:#4fd79c;border-color:rgba(0,255,127,.35);background:rgba(0,255,127,.08)}
+  .badge.expired{color:var(--amber);border-color:rgba(255,179,71,.35);background:rgba(255,179,71,.08)}
+  .badge.revoked{color:#ff8c95;border-color:rgba(255,77,94,.35);background:rgba(255,77,94,.08)}
+  .badge.timer{color:#a9d8c1;border-color:rgba(0,255,127,.15);background:transparent}
+  .icon-btn{background:transparent;border:1px solid rgba(0,255,127,.18);color:#a9d8c1;border-radius:10px;padding:7px 10px;cursor:pointer;font-size:14px}
+  .icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+
+  .kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:12px}
+  .kr-grid label{display:block;font-size:8.5px;letter-spacing:1.4px;color:var(--muted);margin-bottom:3px}
+  .kr-grid span{font-size:12.5px;color:#cfe9dc;word-break:break-word}
+
+  .kr-actions{display:flex;gap:7px;flex-wrap:wrap}
+  .act{
+    background:rgba(0,255,127,.04);border:1px solid rgba(0,255,127,.16);color:#a9d8c1;
+    padding:8px 12px;border-radius:10px;font-size:10px;letter-spacing:.8px;
+    cursor:pointer;font-family:inherit;font-weight:700;
+  }
+  .act:hover{border-color:var(--accent);color:var(--accent)}
+  .act.danger{color:#ff8c95;border-color:rgba(255,77,94,.22)}
+  .act.danger:hover{border-color:var(--danger);color:var(--danger)}
+
+  .empty,.mini-empty{color:var(--muted);font-size:12.5px;text-align:center;padding:26px 10px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.two-col{grid-template-columns:1fr}}
+
+  .block-form{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .block-form select,.block-form input{
+    background:#020604;border:1px solid rgba(0,255,127,.16);border-radius:12px;
+    padding:11px 12px;color:var(--text);font-size:12.5px;outline:none;font-family:inherit;
+  }
+  .block-form input{flex:1;min-width:130px}
+  .block-form select{width:110px}
+  .block-form input:focus,.block-form select:focus{border-color:var(--accent)}
+
+  .mini-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+  .mini-item{
+    display:flex;align-items:center;gap:8px;padding:9px 10px;
+    border:1px solid rgba(0,255,127,.1);border-radius:11px;
+    background:rgba(0,255,127,.025);font-size:11.5px;flex-wrap:wrap;
+  }
+  .tag{font-size:9px;letter-spacing:1px;padding:3px 7px;border-radius:6px;font-weight:800;border:1px solid}
+  .tag.ip{color:#7bd1ff;border-color:rgba(123,209,255,.35)}
+  .tag.device{color:var(--amber);border-color:rgba(255,179,71,.35)}
+  .tag.key{color:#ff8c95;border-color:rgba(255,77,94,.35)}
+  .mini-val{flex:1;color:#cfe9dc;word-break:break-all}
+  .mini-time{color:var(--muted);font-size:10px}
+  .mini-act{color:var(--accent);font-weight:700;font-size:10px;letter-spacing:.5px;min-width:86px}
+
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:18px;z-index:120;
+  }
+  .modal{
+    width:100%;max-width:400px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;padding:22px 20px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .modal h3{font-size:16px;color:var(--accent);margin-bottom:12px}
+  .modal-body{text-align:left}
+  .modal-p{font-size:12.5px;color:#8fb3a2;line-height:1.6;margin:10px 0 0}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+    background:#0d1c15;border:1px solid var(--line);color:var(--accent);
+    padding:11px 18px;border-radius:99px;font-size:12.5px;max-width:92vw;text-align:center;
+    opacity:0;pointer-events:none;transition:.25s;z-index:200;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:520px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat b{font-size:21px}
+    .tb-actions{width:100%}
+    .tb-actions .ghost{flex:1;text-align:center}
+    .panel{padding:14px 12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen" class="login-wrap">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#00ff7f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.8 8 11 4.6-2.2 8-6 8-11V5l-8-3Z"/><path d="M9.2 12.2l2 2 3.8-4"/></svg>
+    </div>
+    <h1>Jg<span>Jeevan</span></h1>
+    <p class="subtitle">Admin Control Panel</p>
+  </div>
+
+  <div class="card login-card">
+    <h2>Admin Access</h2>
+    <p class="card-p">Sign in with your admin ID and password.</p>
+
+    <div class="field">
+      <label>ADMIN ID</label>
+      <input id="loginId" type="text" autocomplete="username" placeholder="Enter admin ID" spellcheck="false">
+    </div>
+
+    <div class="field">
+      <label>PASSWORD</label>
+      <div class="pass-wrap">
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password">
+        <button class="eye" id="eyeBtn" type="button" aria-label="Toggle password visibility">&#128065;</button>
+      </div>
+    </div>
+
+    <label class="remember"><input type="checkbox" id="rememberChk"> Keep me signed in on this device</label>
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn" id="loginBtn" type="button">SIGN IN</button>
+  </div>
+
+  <div class="footer">⚡ DEVxVOID Admin Console v1 ⚡</div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dash" class="wrap hidden">
+  <header class="topbar">
+    <div class="tb-brand">
+      <div class="logo sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00ff7f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.8 8 11 4.6-2.2 8-6 8-11V5l-8-3Z"/><path d="M9.2 12.2l2 2 3.8-4"/></svg>
+      </div>
+      <div>
+        <h1>Jg<span>Jeevan</span></h1>
+        <p class="subtitle">Admin Console</p>
+      </div>
+    </div>
+    <div class="tb-actions">
+      <button class="ghost" id="refreshBtn" type="button">&#8635; REFRESH</button>
+      <button class="ghost" id="exportBtn" type="button">&#8681; EXPORT CSV</button>
+      <button class="ghost danger" id="logoutBtn" type="button">LOGOUT</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat green"><span class="stat-label">Total Keys</span><b id="stTotal">0</b></div>
+    <div class="stat green"><span class="stat-label">Active</span><b id="stActive">0</b></div>
+    <div class="stat amber"><span class="stat-label">Expired</span><b id="stExpired">0</b></div>
+    <div class="stat red"><span class="stat-label">Revoked</span><b id="stRevoked">0</b></div>
+    <div class="stat blue"><span class="stat-label">Devices</span><b id="stDevices">0</b></div>
+    <div class="stat"><span class="stat-label">Today</span><b id="stToday">0</b></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Generated Keys</h2>
+      <div class="panel-tools">
+        <input id="searchInput" type="text" placeholder="Search key, IP, device…" spellcheck="false">
+        <button class="btn small" id="genKeyBtn" type="button">+ GENERATE KEY</button>
+      </div>
+    </div>
+    <div class="chips" id="filterChips">
+      <button class="chip active" data-filter="all" type="button">ALL</button>
+      <button class="chip" data-filter="active" type="button">ACTIVE</button>
+      <button class="chip" data-filter="expired" type="button">EXPIRED</button>
+      <button class="chip" data-filter="revoked" type="button">REVOKED</button>
+    </div>
+    <div class="keys-list" id="keysList"></div>
+    <div class="empty hidden" id="emptyState">No keys found.</div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <div class="panel-head"><h2>Blocklist</h2></div>
+      <div class="block-form">
+        <select id="blockType">
+          <option value="ip">IP</option>
+          <option value="device">DEVICE</option>
+          <option value="key">KEY</option>
+        </select>
+        <input id="blockValue" type="text" placeholder="Value to block" spellcheck="false">
+        <button class="btn small danger" id="blockBtn" type="button">BLOCK</button>
+      </div>
+      <div class="mini-list" id="blockList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Activity Log</h2></div>
+      <div class="mini-list" id="logList"></div>
+    </section>
+  </div>
+
+  <div class="footer">⚡ DEVxVOID Admin Console v1 ⚡</div>
+</div>
+
+<div class="toast" id="toast">Done</div>
+
+<div class="modal-backdrop hidden" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Confirm</h3>
+    <div id="modalBody" class="modal-body"></div>
+    <div class="modal-actions">
+      <button class="ghost" id="modalCancel" type="button">CANCEL</button>
+      <button class="btn small" id="modalOk" type="button">CONFIRM</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CFG = {
+    BRAND: 'DEVxVOID',
+    KEY_VALID_HOURS: 6,
+    ADMIN_ID: 'dev123@$',
+    ADMIN_PASS: 'dev12470@$',
+    ADMIN_KEY: 'JGJ-ADMIN-9f3c1a7e2b6d40e8',
+    API: '/api',
+    SESSION: 'jg_admin_session'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  function pbDate(ms){ return new Date(ms).toISOString().replace('T', ' '); }
+  function parsePB(v){
+    if (!v) return 0;
+    var t = new Date(String(v).replace(' ', 'T')).getTime();
+    return isNaN(t) ? 0 : t;
+  }
+  function fmtDate(v){
+    var ms = parsePB(v);
+    if (!ms) return '—';
+    var d = new Date(ms);
+    var mn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function p(n){ return n < 10 ? '0' + n : '' + n; }
+    return d.getDate() + ' ' + mn[d.getMonth()] + ' ' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function fmtRemain(ms){
+    if (ms <= 0){
+      var a = -ms;
+      if (a < 60000) return 'just now';
+      if (a < 3600000) return Math.floor(a / 60000) + 'm ago';
+      if (a < 86400000) return Math.floor(a / 3600000) + 'h ' + Math.floor((a % 3600000) / 60000) + 'm ago';
+      return Math.floor(a / 86400000) + 'd ago';
+    }
+    var h = Math.floor(ms / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    if (h > 0) return h + 'h ' + m + 'm left';
+    if (m > 0) return m + 'm ' + s + 's left';
+    return s + 's left';
+  }
+
+  function api(path, opts){
+    opts = opts || {};
+    var headers = { 'X-Admin-Key': CFG.ADMIN_KEY };
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    if (opts.headers){
+      for (var k in opts.headers) headers[k] = opts.headers[k];
+    }
+    opts.headers = headers;
+    if (!opts.cache) opts.cache = 'no-store';
+    return fetch(CFG.API + path, opts).then(function(r){
+      if (!r.ok){
+        return r.text().then(function(txt){
+          throw new Error('API ' + r.status + (txt ? ' · ' + txt.slice(0, 100) : ''));
+        });
+      }
+      if (r.status === 204) return null;
+      return r.json().catch(function(){ return null; });
+    });
+  }
+
+  /* ================= KEY ALGORITHM (same as index.html) ================= */
+  function hashStr(s){
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function makeKey(ip){
+    var bucket = Math.floor(Date.now() / (CFG.KEY_VALID_HOURS * 3600 * 1000));
+    var seed = hashStr(String(ip) + '|' + bucket + '|' + CFG.BRAND);
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var segs = [];
+    for (var i = 0; i < 4; i++){
+      var s = '';
+      for (var j = 0; j < 4; j++){
+        seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+        s += chars.charAt((seed >>> 16) % chars.length);
+      }
+      segs.push(s);
+    }
+    var prefix = CFG.BRAND.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return prefix + '-' + segs.join('-');
+  }
+  function expiryFor(){
+    var bucket = Math.floor(Date.now() / (CFG.KEY_VALID_HOURS * 3600 * 1000));
+    return (bucket + 1) * CFG.KEY_VALID_HOURS * 3600 * 1000;
+  }
+
+  /* ================= STATE ================= */
+  var records = [];
+  var blocks = [];
+  var logs = [];
+  var filter = 'all';
+  var search = '';
+  var loading = false;
+  var serverTotal = 0;
+  var autoTimer = null;
+  var tickTimer = null;
+  var reRenderPending = false;
+  var modalCtx = null;
+
+  /* ================= LOGIN ================= */
+  function getSession(){
+    try {
+      return sessionStorage.getItem(CFG.SESSION) === 'ok' || localStorage.getItem(CFG.SESSION) === 'ok';
+    } catch(e){ return false; }
+  }
+  function setSession(keep){
+    try {
+      (keep ? localStorage : sessionStorage).setItem(CFG.SESSION, 'ok');
+      (keep ? sessionStorage : localStorage).removeItem(CFG.SESSION);
+    } catch(e){}
+  }
+  function clearSession(){
+    try { sessionStorage.removeItem(CFG.SESSION); localStorage.removeItem(CFG.SESSION); } catch(e){}
+  }
+  function showLogin(){
+    $('loginScreen').classList.remove('hidden');
+    $('dash').classList.add('hidden');
+  }
+  function showDash(){
+    $('loginScreen').classList.add('hidden');
+    $('dash').classList.remove('hidden');
+  }
+  function tryLogin(){
+    var id = $('loginId').value.trim();
+    var pw = $('loginPass').value;
+    $('loginErr').textContent = '';
+    if (id === CFG.ADMIN_ID && pw === CFG.ADMIN_PASS){
+      setSession($('rememberChk').checked);
+      $('loginPass').value = '';
+      showDash();
+      bootDash();
+    } else {
+      $('loginErr').textContent = 'Invalid admin ID or password.';
+      var card = document.querySelector('.login-card');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+  }
+  $('loginBtn').addEventListener('click', tryLogin);
+  $('loginPass').addEventListener('keydown', function(e){ if (e.key === 'Enter') tryLogin(); });
+  $('loginId').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('loginPass').focus(); });
+  $('eyeBtn').addEventListener('click', function(){
+    var inp = $('loginPass');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+
+  function logout(){
+    clearSession();
+    if (autoTimer) clearInterval(autoTimer);
+    if (tickTimer) clearInterval(tickTimer);
+    autoTimer = null; tickTimer = null;
+    records = []; blocks = []; logs = [];
+    showLogin();
+  }
+  $('logoutBtn').addEventListener('click', logout);
+
+  /* ================= LOAD ================= */
+  function dedupe(list){
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < list.length; i++){
+      var r = list[i];
+      var k = String(r.key || '') + '|' + String(r.device_id || '');
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(r);
+    }
+    return out;
+  }
+
+  async function loadAll(){
+    if (loading) return;
+    loading = true;
+    try {
+      var all = [];
+      var page = 1;
+      var total = 0;
+      while (page <= 20){
+        var j = await api('/collections/keys/records?perPage=50&page=' + page + '&sort=-created');
+        if (!j || !j.items) throw new Error('Bad response');
+        all = all.concat(j.items);
+        total = j.totalItems || all.length;
+        if (all.length >= total || j.items.length < 50) break;
+        page++;
+        await sleep(120);
+      }
+      records = dedupe(all);
+      serverTotal = total;
+    } catch(err){
+      toast('Load failed — check connection');
+    } finally {
+      loading = false;
+      renderStats();
+      renderKeys();
+    }
+  }
+
+  function loadBlocks(){
+    return api('/collections/blocked/records?perPage=100&sort=-created').then(function(j){
+      blocks = (j && j.items) ? j.items : [];
+      renderBlocks();
+    }).catch(function(){});
+  }
+
+  function loadLogs(){
+    return api('/collections/logs/records?perPage=50&sort=-created').then(function(j){
+      logs = (j && j.items) ? j.items : [];
+      renderLogs();
+    }).catch(function(){});
+  }
+
+  function refreshData(){
+    return Promise.all([loadAll(), loadBlocks(), loadLogs()]);
+  }
+
+  function writeLog(action, detail){
+    return api('/collections/logs/records', {
+      method: 'POST',
+      body: JSON.stringify({ action: action, detail: String(detail || '').slice(0, 300) })
+    }).catch(function(){});
+  }
+
+  /* ================= STATUS / STATS ================= */
+  function keyStatus(r){
+    if (r.revoked) return 'revoked';
+    var exp = r.expires_at ? parsePB(r.expires_at) : 0;
+    if (exp <= Date.now()) return 'expired';
+    return 'active';
+  }
+
+  function filteredRecords(){
+    var q = search.toLowerCase();
+    return records.filter(function(r){
+      var st = keyStatus(r);
+      if (filter !== 'all' && st !== filter) return false;
+      if (q){
+        var hay = [r.key, r.ip, r.device, r.device_id, r.os, r.browser, r.screen, r.note].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function computeStats(){
+    var now = Date.now();
+    var active = 0, expired = 0, revoked = 0, today = 0;
+    var devices = {};
+    var dayStart = new Date();
+    dayStart.setHours(0, 0, 0, 0);
+    var dayMs = dayStart.getTime();
+    for (var i = 0; i < records.length; i++){
+      var r = records[i];
+      var st = keyStatus(r);
+      if (st === 'revoked') revoked++;
+      else if (st === 'expired') expired++;
+      else active++;
+      if (parsePB(r.generated_at || r.created) >= dayMs) today++;
+      if (r.device_id) devices[r.device_id] = 1;
+    }
+    return {
+      total: records.length,
+      active: active,
+      expired: expired,
+      revoked: revoked,
+      today: today,
+      devices: Object.keys(devices).length
+    };
+  }
+
+  function renderStats(){
+    var s = computeStats();
+    $('stTotal').textContent = s.total;
+    $('stActive').textContent = s.active;
+    $('stExpired').textContent = s.expired;
+    $('stRevoked').textContent = s.revoked;
+    $('stDevices').textContent = s.devices;
+    $('stToday').textContent = s.today;
+  }
+
+  /* ================= RENDER KEY LIST ================= */
+  function renderKeys(){
+    var list = filteredRecords();
+    var now = Date.now();
+    var html = '';
+    for (var i = 0; i < list.length; i++){
+      var r = list[i];
+      var st = keyStatus(r);
+      var exp = r.expires_at ? parsePB(r.expires_at) : 0;
+      var badgeText = st === 'revoked' ? 'REVOKED' : (st === 'expired' ? 'EXPIRED' : 'ACTIVE');
+      var sys = [r.os, r.browser, r.screen].filter(Boolean).join(' · ') || '—';
+      var gen = r.generated_at || r.created;
+      html +=
+        '<div class="key-row ' + st + '" data-id="' + esc(r.id) + '">' +
+          '<div class="kr-top">' +
+            '<div class="key-text">' + esc(r.key) + '</div>' +
+            '<div class="kr-badges">' +
+              '<span class="badge ' + st + '">' + badgeText + '</span>' +
+              (st === 'active' ? '<span class="badge timer" data-exp="' + exp + '">' + fmtRemain(exp - now) + '</span>' : '') +
+            '</div>' +
+            '<button class="icon-btn" data-action="copy" title="Copy key" type="button">&#10697;</button>' +
+          '</div>' +
+          '<div class="kr-grid">' +
+            '<div><label>DEVICE</label><span>' + esc(r.device || 'Unknown') + '</span></div>' +
+            '<div><label>SYSTEM</label><span>' + esc(sys) + '</span></div>' +
+            '<div><label>IP ADDRESS</label><span class="mono">' + esc(r.ip || '—') + '</span></div>' +
+            '<div><label>DEVICE ID</label><span class="mono">' + esc(r.device_id || '—') + '</span></div>' +
+            '<div><label>GENERATED</label><span>' + fmtDate(gen) + '</span></div>' +
+            '<div><label>EXPIRES</label><span>' + fmtDate(r.expires_at) + '</span></div>' +
+          '</div>' +
+          '<div class="kr-actions">' +
+            '<button class="act" data-action="revoke" type="button">' + (r.revoked ? 'RESTORE' : 'REVOKE') + '</button>' +
+            '<button class="act" data-action="ext1" type="button">+1H</button>' +
+            '<button class="act" data-action="ext6" type="button">+6H</button>' +
+            '<button class="act" data-action="block" type="button">BLOCK</button>' +
+            '<button class="act danger" data-action="delete" type="button">DELETE</button>' +
+          '</div>' +
+        '</div>';
+    }
+    $('keysList').innerHTML = html;
+    $('emptyState').classList.toggle('hidden', list.length > 0);
+    updateTimers();
+  }
+
+  function renderBlocks(){
+    var html = '';
+    for (var i = 0; i < blocks.length; i++){
+      var b = blocks[i];
+      html +=
+        '<div class="mini-item">' +
+          '<span class="tag ' + esc(b.btype) + '">' + esc(String(b.btype || '').toUpperCase()) + '</span>' +
+          '<span class="mini-val mono">' + esc(b.bvalue) + '</span>' +
+          (b.reason ? '<span class="mini-time">' + esc(b.reason) + '</span>' : '') +
+          '<span class="mini-time">' + fmtDate(b.created) + '</span>' +
+          '<button class="act danger" data-block-del="' + esc(b.id) + '" type="button">UNBLOCK</button>' +
+        '</div>';
+    }
+    $('blockList').innerHTML = html || '<div class="mini-empty">No blocked entries.</div>';
+  }
+
+  function renderLogs(){
+    var html = '';
+    for (var i = 0; i < logs.length; i++){
+      var l = logs[i];
+      html +=
+        '<div class="mini-item">' +
+          '<span class="mini-act">' + esc(l.action) + '</span>' +
+          '<span class="mini-val">' + esc(l.detail) + '</span>' +
+          '<span class="mini-time">' + fmtDate(l.created) + '</span>' +
+        '</div>';
+    }
+    $('logList').innerHTML = html || '<div class="mini-empty">No activity yet.</div>';
+  }
+
+  /* ================= TIMERS ================= */
+  function updateTimers(){
+    var els = document.querySelectorAll('[data-exp]');
+    var now = Date.now();
+    var hitExpired = false;
+    for (var i = 0; i < els.length; i++){
+      var exp = Number(els[i].getAttribute('data-exp'));
+      if (exp <= now) hitExpired = true;
+      els[i].textContent = fmtRemain(exp - now);
+    }
+    if (hitExpired && !reRenderPending){
+      reRenderPending = true;
+      setTimeout(function(){
+        reRenderPending = false;
+        renderStats();
+        renderKeys();
+      }, 0);
+    }
+  }
+
+  /* ================= ACTIONS ================= */
+  function findRec(id){
+    for (var i = 0; i < records.length; i++) if (records[i].id === id) return records[i];
+    return null;
+  }
+
+  function copyText(text){
+    function fb(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('Copied'); } catch(e){ toast('Copy failed'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('Copied'); }).catch(fb);
+    } else fb();
+  }
+
+  function toggleRevoke(rec){
+    var val = !rec.revoked;
+    api('/collections/keys/records/' + rec.id, {
+      method: 'PATCH',
+      body: JSON.stringify({ revoked: val })
+    }).then(function(){
+      return writeLog(val ? 'REVOKE KEY' : 'RESTORE KEY', rec.key);
+    }).then(function(){
+      toast(val ? 'Key revoked' : 'Key restored');
+      return refreshData();
+    }).catch(function(err){ toast('Failed — ' + err.message); });
+  }
+
+  function extendKey(rec, hours){
+    var base = Math.max(Date.now(), rec.expires_at ? parsePB(rec.expires_at) : 0);
+    var newExp = base + hours * 3600 * 1000;
+    api('/collections/keys/records/' + rec.id, {
+      method: 'PATCH',
+      body: JSON.stringify({ expires_at: pbDate(newExp) })
+    }).then(function(){
+      return writeLog('EXTEND +' + hours + 'H', rec.key);
+    }).then(function(){
+      toast('Extended +' + hours + 'h');
+      return refreshData();
+    }).catch(function(err){ toast('Failed — ' + err.message); });
+  }
+
+  function confirmDelete(rec){
+    openModal({
+      title: 'Delete this key?',
+      body: '<p class="modal-p">Key <b class="mono">' + esc(rec.key) + '</b> will be permanently removed. This cannot be undone.</p>',
+      okText: 'DELETE',
+      danger: true,
+      onOk: function(){
+        return api('/collections/keys/records/' + rec.id, { method: 'DELETE' })
+          .then(function(){ return writeLog('DELETE KEY', rec.key); })
+          .then(function(){ toast('Key deleted'); return refreshData(); })
+          .catch(function(err){ toast('Failed — ' + err.message); });
+      }
+    });
+  }
+
+  function createBlock(t, v, reason){
+    return api('/collections/blocked/records', {
+      method: 'POST',
+      body: JSON.stringify({ btype: t, bvalue: v, reason: reason || '' })
+    }).then(function(){
+      return writeLog('BLOCK ' + String(t).toUpperCase(), v + (reason ? ' — ' + reason : ''));
+    }).then(function(){
+      toast('Blocked ' + v);
+      return refreshData();
+    }).catch(function(err){ toast('Failed — ' + err.message); });
+  }
+
+  function openBlockModal(rec){
+    var defVal = rec.ip || rec.device_id || rec.key;
+    openModal({
+      title: 'Block access',
+      body:
+        '<div class="field"><label>BLOCK TYPE</label>' +
+          '<select id="mBlockType">' +
+            '<option value="ip">IP ADDRESS</option>' +
+            '<option value="device">DEVICE ID</option>' +
+            '<option value="key">KEY</option>' +
+          '</select></div>' +
+        '<div class="field"><label>VALUE</label>' +
+          '<input id="mBlockValue" value="' + esc(defVal) + '"></div>' +
+        '<div class="field"><label>REASON (OPTIONAL)</label>' +
+          '<input id="mBlockReason" placeholder="Abuse / sharing…"></div>',
+      okText: 'BLOCK',
+      danger: true,
+      onOk: function(){
+        var t = $('mBlockType').value;
+        var v = $('mBlockValue').value.trim();
+        var reason = $('mBlockReason').value.trim();
+        if (!v){ toast('Enter a value to block'); return false; }
+        return createBlock(t, v, reason).then(function(){
+          return api('/collections/keys/records/' + rec.id, {
+            method: 'PATCH',
+            body: JSON.stringify({ revoked: true })
+          }).catch(function(){});
+        });
+      }
+    });
+    var sel = $('mBlockType');
+    if (sel){
+      sel.addEventListener('change', function(){
+        $('mBlockValue').value = this.value === 'ip' ? (rec.ip || '')
+          : this.value === 'device' ? (rec.device_id || '')
+          : (rec.key || '');
+      });
+    }
+  }
+
+  function openGenModal(){
+    openModal({
+      title: 'Generate key manually',
+      body:
+        '<div class="field"><label>LOCK TO IP ADDRESS</label>' +
+          '<input id="mGenIp" placeholder="e.g. 1.2.3.4" spellcheck="false"></div>' +
+        '<p class="modal-p">A ' + CFG.KEY_VALID_HOURS + '-hour IP-locked key is generated with the same formula as the key page and saved to the list.</p>',
+      okText: 'GENERATE',
+      onOk: function(){
+        var ip = $('mGenIp').value.trim();
+        if (!ip){ toast('Enter an IP address'); return false; }
+        var key = makeKey(ip);
+        var exp = expiryFor();
+        return api('/collections/keys/records', {
+          method: 'POST',
+          body: JSON.stringify({
+            key: key, ip: ip, device: 'Manual (Admin)', device_id: 'ADMIN-CONSOLE',
+            os: 'Admin Console', browser: 'Admin Panel', screen: '', lang: '', tz: '',
+            ua: 'Admin manual generation', generated_at: pbDate(Date.now()),
+            expires_at: pbDate(exp), revoked: false, note: 'Manual key'
+          })
+        }).then(function(){
+          copyText(key);
+          return writeLog('MANUAL KEY', key + ' · ' + ip);
+        }).then(function(){
+          toast('Key generated: ' + key);
+          return refreshData();
+        }).catch(function(err){ toast('Failed — ' + err.message); });
+      }
+    });
+  }
+
+  /* ================= MODAL ================= */
+  function openModal(opts){
+    modalCtx = opts;
+    $('modalTitle').textContent = opts.title || 'Confirm';
+    $('modalBody').innerHTML = opts.body || '';
+    $('modalOk').textContent = opts.okText || 'CONFIRM';
+    $('modalOk').classList.toggle('danger-btn', !!opts.danger);
+    $('modal').classList.remove('hidden');
+  }
+  function closeModal(){
+    $('modal').classList.add('hidden');
+    modalCtx = null;
+  }
+  $('modalCancel').addEventListener('click', closeModal);
+  $('modal').addEventListener('click', function(e){ if (e.target === $('modal')) closeModal(); });
+  $('modalOk').addEventListener('click', function(){
+    if (!modalCtx || !modalCtx.onOk) return closeModal();
+    var btn = this;
+    var res = modalCtx.onOk();
+    if (res === false) return;
+    if (res && typeof res.then === 'function'){
+      btn.disabled = true;
+      res.then(function(keep){
+        btn.disabled = false;
+        if (keep !== false) closeModal();
+      }, function(){
+        btn.disabled = false;
+        closeModal();
+      });
+    } else {
+      closeModal();
+    }
+  });
+
+  /* ================= LISTENERS ================= */
+  $('keysList').addEventListener('click', function(e){
+    var target = e.target.closest('[data-action]');
+    if (!target) return;
+    var row = target.closest('.key-row');
+    if (!row) return;
+    var rec = findRec(row.getAttribute('data-id'));
+    if (!rec) return;
+    var act = target.getAttribute('data-action');
+    if (act === 'copy') return copyText(rec.key);
+    if (act === 'revoke') return toggleRevoke(rec);
+    if (act === 'ext1') return extendKey(rec, 1);
+    if (act === 'ext6') return extendKey(rec, 6);
+    if (act === 'block') return openBlockModal(rec);
+    if (act === 'delete') return confirmDelete(rec);
+  });
+
+  $('blockList').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-block-del]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-block-del');
+    var item = null;
+    for (var i = 0; i < blocks.length; i++) if (blocks[i].id === id) item = blocks[i];
+    api('/collections/blocked/records/' + id, { method: 'DELETE' })
+      .then(function(){ return writeLog('UNBLOCK', item ? (item.btype + ' · ' + item.bvalue) : id); })
+      .then(function(){ toast('Unblocked'); return refreshData(); })
+      .catch(function(err){ toast('Failed — ' + err.message); });
+  });
+
+  $('filterChips').addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    var chips = this.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+    chip.classList.add('active');
+    filter = chip.getAttribute('data-filter');
+    renderKeys();
+  });
+
+  $('searchInput').addEventListener('input', function(){
+    search = this.value.trim();
+    renderKeys();
+  });
+
+  $('refreshBtn').addEventListener('click', function(){
+    refreshData().then(function(){ toast('Refreshed'); });
+  });
+
+  $('genKeyBtn').addEventListener('click', openGenModal);
+
+  $('blockBtn').addEventListener('click', function(){
+    var t = $('blockType').value;
+    var v = $('blockValue').value.trim();
+    if (!v){ toast('Enter value to block'); return; }
+    createBlock(t, v, '').then(function(){ $('blockValue').value = ''; });
+  });
+
+  function exportCSV(){
+    var list = filteredRecords();
+    var rows = [['Key', 'Status', 'Device', 'OS', 'Browser', 'Screen', 'Device ID', 'IP', 'Generated', 'Expires']];
+    for (var i = 0; i < list.length; i++){
+      var r = list[i];
+      rows.push([
+        r.key,
+        keyStatus(r).toUpperCase(),
+        r.device || '', r.os || '', r.browser || '', r.screen || '',
+        r.device_id || '', r.ip || '',
+        fmtDate(r.generated_at || r.created), fmtDate(r.expires_at)
+      ]);
+    }
+    function cell(v){
+      return '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+    }
+    var csv = rows.map(function(row){ return row.map(cell).join(','); }).join('\r\n');
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'DEVxVOID-keys-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }, 500);
+    toast('Exported ' + (list.length) + ' rows');
+  }
+  $('exportBtn').addEventListener('click', exportCSV);
+
+  /* ================= BOOT ================= */
+  function bootDash(){
+    refreshData();
+    if (tickTimer) clearInterval(tickTimer);
+    tickTimer = setInterval(updateTimers, 1000);
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(function(){
+      if (!document.hidden) refreshData();
+    }, 30000);
+  }
+
+  if (getSession()){
+    showDash();
+    bootDash();
+  } else {
+    showLogin();
+  }
+})();
+</script>
+</body>
+</html>
